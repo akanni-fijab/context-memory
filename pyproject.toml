@@ -1,0 +1,32 @@
+[project]
+name = "context-memory"
+version = "0.1.0"
+description = "Offline-first MCP server providing persistent cross-session memory for OpenCode (SQLite + FTS5, optional semantic search)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "mcp[cli]>=2.3",
+]
+
+[project.optional-dependencies]
+semantic = [
+    "fastembed>=0.10",
+    "sqlite-vec>=0.1.9",
+    "numpy>=1.26",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+context-memory = "context_memory.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["context_memory"]
